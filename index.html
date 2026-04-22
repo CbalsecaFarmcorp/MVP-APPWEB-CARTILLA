@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MVP Fidelización - Camisetas y Farmacias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-global"></div>
+
+    <div id="app-container">
+        
+        <div id="view-home" class="view active">
+            <h1>¡Ponte la 10!</h1>
+            <p>Únete a nuestro programa y gana camisetas gratis.</p>
+            <button onclick="goToView('view-login')" class="btn-secondary">Ya me he registrado</button>
+            <button onclick="goToView('view-register')" class="btn-primary">Quiero registrarme</button>
+        </div>
+
+        <div id="view-register" class="view">
+            <h2>Ficha de Ingreso</h2>
+            <form id="register-form" onsubmit="handleRegister(event)">
+                <input type="text" id="reg-cedula" placeholder="Número de cédula" required>
+                <input type="text" id="reg-nombre" placeholder="Nombre" required>
+                <input type="text" id="reg-apellido" placeholder="Apellido" required>
+                <input type="tel" id="reg-celular" placeholder="Número de WhatsApp" required>
+                <button type="submit" class="btn-primary">Registrarse y Entrar</button>
+                <button type="button" onclick="goToView('view-home')" class="btn-text">Volver al inicio</button>
+            </form>
+        </div>
+
+        <div id="view-login" class="view">
+            <h2>Ingreso de Socios</h2>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <input type="text" id="log-cedula" placeholder="Número de cédula" required>
+                <button type="submit" class="btn-primary">Ingresar</button>
+                <button type="button" onclick="goToView('view-home')" class="btn-text">Volver al inicio</button>
+            </form>
+        </div>
+
+    </div>
+
+    <div id="dashboard-wrapper" class="dashboard-bg" style="display: none;">
+        
+        <div id="view-dashboard" class="view dashboard-content">
+            <h2 id="user-greeting">Hola, Crack</h2>
+            <p>Tienes <span id="points-display">0</span> puntos en tu cartilla</p>
+            
+            <div id="cartilla" class="cartilla-grid"></div>
+
+            <button onclick="simularPunto()" class="btn-action" id="btn-sumar">Sumar 1 Punto (Comprar)</button>
+            <button onclick="cerrarSesion()" class="btn-text btn-logout">Salir de la cancha</button>
+        </div>
+
+        <div id="view-checkout" class="view dashboard-content">
+            <h2>¡Ya casi lo tienes!</h2>
+            <p>Revisa la farmacia más cercana en la que puedes retirar tu premio y elige la fecha y hora de retiro.</p>
+            
+            <button id="btn-ubicacion" onclick="pedirUbicacion()" class="btn-location">
+                📍 Compartir mi ubicación
+            </button>
+
+            <form id="form-retiro" style="display:none; width: 100%;" onsubmit="procesarRetiro(event)">
+                <h3 style="color:white; margin: 15px 0 10px; font-size: 1.1rem; text-align: left;">Farmacias Cercanas:</h3>
+                <div class="opciones-farmacia">
+                    <label>
+                        <input type="radio" name="farmacia" value="Farmacia Urdesa - V. Emilio Estrada" required>
+                        <div class="opcion-radio">🏪 Farmacia Urdesa (V. Emilio Estrada)</div>
+                    </label>
+                    <label>
+                        <input type="radio" name="farmacia" value="Farmacia Centro - Av. 9 de Octubre">
+                        <div class="opcion-radio">🏪 Farmacia Centro (Av. 9 de Octubre)</div>
+                    </label>
+                    <label>
+                        <input type="radio" name="farmacia" value="Farmacia Ceibos - Av. del Bombero">
+                        <div class="opcion-radio">🏪 Farmacia Ceibos (Av. del Bombero)</div>
+                    </label>
+                    <label>
+                        <input type="radio" name="farmacia" value="Farmacia Samborondón - Vía a Samborondón">
+                        <div class="opcion-radio">🏪 Farmacia Samborondón (Km 2.5)</div>
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 10px; width: 100%;">
+                    <div style="flex: 1;">
+                        <p style="margin-bottom: 5px; text-align: left; font-size: 0.9rem;">Fecha de Retiro:</p>
+                        <input type="date" id="retiro-fecha" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <p style="margin-bottom: 5px; text-align: left; font-size: 0.9rem;">Hora de Retiro:</p>
+                        <input type="time" id="retiro-hora" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="margin-top: 20px;">Confirmar Retiro</button>
+            </form>
+        </div>
+
+        <div id="view-summary" class="view dashboard-content">
+            <h2>¡Todo Listo, Campeón!</h2>
+            <p>Tu premio está reservado.</p>
+            
+            <div class="resumen-caja">
+                <h3>Resumen de tu premio</h3>
+                <p>🎁 <strong>Premio:</strong> 1 Camiseta de Fútbol de Ecuador</p>
+                <p>📍 <strong>Lugar de retiro:</strong> <span id="resumen-farmacia">---</span></p>
+                <p>📅 <strong>Fecha:</strong> <span id="resumen-fecha">---</span></p>
+                <p>⏰ <strong>Hora:</strong> <span id="resumen-hora">---</span></p>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #ccc;">Acércate con tu cédula para validar la entrega.</p>
+            <button onclick="reiniciarJuego()" class="btn-primary" style="margin-top: 15px;">Empezar nueva cartilla</button>
+            <button onclick="cerrarSesion()" class="btn-text btn-logout">Cerrar sesión</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

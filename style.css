@@ -1,0 +1,246 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #111;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- FONDOS CON IMÁGENES LOCALES --- */
+.background-global {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    /* Imagen vertical para móviles con la extensión correcta */
+    background-image: url('./IMAGES/fondomundialistavertical.jpeg');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.6);
+}
+
+.dashboard-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /* Imagen vertical para móviles con la extensión correcta */
+    background-image: url('./IMAGES/fondomundialistavertical.jpeg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+/* Cambia a imagen horizontal en pantallas de 768px o más (Tablets y Laptops) */
+@media (min-width: 768px) {
+    .background-global {
+        background-image: url('./IMAGES/fondomundialistahorizontal.jpeg');
+    }
+    .dashboard-bg {
+        background-image: url('./IMAGES/fondomundialistahorizontal.jpeg');
+    }
+}
+
+/* --- CONTENEDORES Y VISTAS --- */
+#app-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+.view {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.view.active {
+    display: flex;
+}
+
+/* Tipografía y Formularios */
+h1, h2 {
+    margin-bottom: 20px;
+    color: #1a1a1a;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+p {
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 1.1rem;
+}
+
+form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border 0.3s;
+    background: white;
+}
+
+input:focus, select:focus {
+    border-color: #27ae60;
+}
+
+/* Botones */
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.3s;
+    text-transform: uppercase;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.btn-primary { background-color: #27ae60; color: white; }
+.btn-primary:hover { background-color: #219653; }
+
+.btn-secondary { background-color: #333; color: white; margin-bottom: 15px; }
+.btn-secondary:hover { background-color: #000; }
+
+.btn-action { background-color: #f39c12; color: white; margin-bottom: 15px;}
+.btn-action:hover { background-color: #e67e22; }
+
+.btn-location { background-color: #3498db; color: white; display: flex; justify-content: center; align-items: center; gap: 10px;}
+.btn-location:hover { background-color: #2980b9; }
+
+.btn-text { background: none; color: #555; margin-top: 10px; }
+.btn-text:hover { text-decoration: underline; }
+
+.btn-logout { color: #ccc; margin-top: 10px; }
+.btn-logout:hover { color: white; }
+
+/* --- ESTILOS INTERNOS DEL DASHBOARD/CHECKOUT --- */
+.dashboard-content {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid rgba(255,255,255,0.1);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.dashboard-content h2 { color: white; margin-bottom: 15px; }
+.dashboard-content p { color: #ecf0f1; margin-bottom: 20px; font-size: 1rem;}
+
+#points-display { font-weight: bold; font-size: 28px; color: #f1c40f; }
+
+/* La Cartilla (Grid) */
+.cartilla-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 30px;
+    width: 100%; 
+}
+
+@media (max-width: 400px) {
+    .cartilla-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.cuadrito {
+    width: 100%; aspect-ratio: 1;
+    background-color: #fff; border-radius: 6px;
+    transition: all 0.4s ease;
+    filter: grayscale(100%); opacity: 0.3;
+}
+
+.cuadrito.activo {
+    background-color: #f1c40f; filter: grayscale(0%); opacity: 1;
+    box-shadow: 0 0 12px rgba(241, 196, 15, 0.6); transform: scale(1.05);
+}
+
+/* Opciones de Farmacias */
+.opciones-farmacia {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.opcion-radio {
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    transition: all 0.3s;
+}
+
+.opcion-radio:hover { background: rgba(255,255,255,0.2); }
+
+/* Estilo cuando el radio button está seleccionado */
+input[type="radio"]:checked + .opcion-radio {
+    border-color: #27ae60;
+    background: rgba(39, 174, 96, 0.2);
+}
+
+input[type="radio"] { display: none; } /* Ocultar el círculo feo por defecto */
+
+/* Resumen Final */
+.resumen-caja {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 12px;
+    text-align: left;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.resumen-caja h3 { color: #f1c40f; margin-bottom: 10px; font-size: 1.2rem;}
+.resumen-caja p { margin-bottom: 8px; font-size: 0.95rem; color: white;}
+.resumen-caja strong { color: #2ecc71; }
